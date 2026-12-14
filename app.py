@@ -60,6 +60,11 @@ st.title("🎬 Content-Based Movie Recommender")
 st.write("Pick a movie to see the top 5 similar titles based on plot, genres, and metadata.")
 
 selected_movie = st.selectbox("Select a movie:", movies["title"].values)
+selected_id = movies[movies["title"] == selected_movie].iloc[0]["movieId"]
+selected_poster = fetch_poster(selected_id)
+st.markdown(f"### You Selected: {selected_movie}")
+st.image(selected_poster, width=200)
+
 
 if st.button("Recommend Movies", type="primary"):
     with st.spinner("Finding similar movies..."):
